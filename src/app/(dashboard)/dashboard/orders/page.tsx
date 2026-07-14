@@ -35,8 +35,10 @@ export default function OrdersPage() {
       if (!user?.uid) return;
       
       const profileResult = await getUserProfile(user.uid);
-      if (profileResult.success && profileResult.data.uid) {
-        const result = await getOrdersByTeacher(profileResult.data.uid);
+if (profileResult.success && profileResult.data) {
+  const uid = profileResult.data.uid;
+  if (uid) {
+    const result = await getOrdersByTeacher(uid);
         if (result.success) {
           setOrders(result.orders as Order[]);
         }
