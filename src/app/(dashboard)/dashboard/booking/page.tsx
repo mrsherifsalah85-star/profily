@@ -28,7 +28,11 @@ export default function BookingManagementPage() {
       const result = await getUserProfile(user.uid);
       if (result.success) {
         const data = result.data;
-        setSettings({
+if (!data) {
+  setLoading(false);
+  return;
+}
+setSettings({
           isBookingOpen: data.bookingSettings?.isBookingOpen ?? true,
           bookingTitle: data.bookingSettings?.bookingTitle || 'احجز استشارتك الآن',
           whatsappNumber: data.bookingSettings?.whatsappNumber || '',
