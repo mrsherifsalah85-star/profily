@@ -245,7 +245,7 @@ export default function PublicProfile() {
       <div className='min-h-screen flex items-center justify-center' dir='rtl'>
         <div className='text-center'>
           <h1 className='text-2xl font-bold text-gray-900 mb-2'>الصفحة مش موجودة</h1>
-          <p className='text-gray-500'>المستخدم '{username}' مش متسجل عندنا</p>
+       <p className='text-gray-500'>المستخدم &quot;{username}&quot; مش متسجل عندنا</p>
         </div>
       </div>
     );
